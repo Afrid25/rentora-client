@@ -23,6 +23,21 @@
   --warning: #b45309;
   --danger: #b91c1c;
 
+  /* status badges (approved values from CLAUDE.md) */
+  --badge-success-bg: #dcfce7;
+  --badge-success-fg: #15803d;
+  --badge-pending-bg: #fef3c7;
+  --badge-pending-fg: #92400e;
+  --badge-danger-bg: #fee2e2;
+  --badge-danger-fg: #b91c1c;
+  --badge-info-bg: #e2e8f0;
+  --badge-info-fg: #1c2530;
+
+  /* chart series, in order */
+  --chart-1: #f5a524;
+  --chart-2: #1c2530;
+  --chart-3: #64748b;
+
   /* fixed navbar: 12px top gap + 64px bar */
   --nav-h: 76px;
 }
@@ -57,6 +72,14 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
+  --color-badge-success-bg: var(--badge-success-bg);
+  --color-badge-success-fg: var(--badge-success-fg);
+  --color-badge-pending-bg: var(--badge-pending-bg);
+  --color-badge-pending-fg: var(--badge-pending-fg);
+  --color-badge-danger-bg: var(--badge-danger-bg);
+  --color-badge-danger-fg: var(--badge-danger-fg);
+  --color-badge-info-bg: var(--badge-info-bg);
+  --color-badge-info-fg: var(--badge-info-fg);
 
   /* names shadcn components expect, pointed at our tokens */
   --color-background: var(--bg);

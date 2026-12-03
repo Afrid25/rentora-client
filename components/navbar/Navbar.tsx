@@ -1,12 +1,13 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Menu, X } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
-import { authClient } from "@/lib/auth-client"
+import { signOut, useSession } from "@/lib/auth-client"
 import { NAV_LINKS } from "@/lib/data/home"
 import Logo from "./Logo"
 import ThemeToggle from "./ThemeToggle"
@@ -22,13 +23,13 @@ const textLinkClass =
 export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
-  const { data: session } = authClient.useSession()
+  const { data: session } = useSession()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const closeMenu = () => setIsMenuOpen(false)
 
   const handleLogout = async () => {
-    await authClient.signOut()
+    await signOut()
     closeMenu()
     router.push("/")
   }
@@ -51,6 +52,19 @@ export default function Navbar() {
   // Login/Register for guests, Dashboard/Logout for signed-in users
   const authLinks = session ? (
     <>
+      {/* Photo + role, so users always see who they are logged in as */}
+      <Link href="/dashboard" onClick={closeMenu} className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-on-primary/10">
+        {session.user.image ? (
+          <Image src={session.user.image} alt="" width={32} height={32} unoptimized className="size-8 rounded-full object-cover" />
+        ) : (
+          <span className="grid size-8 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent">
+            {session.user.name.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <span className="rounded-full bg-on-primary/10 px-2 py-0.5 text-xs font-semibold text-accent capitalize">
+          {session.user.role}
+        </span>
+      </Link>
       <Link href="/dashboard" onClick={closeMenu} className={buttonVariants()}>
         Dashboard
       </Link>

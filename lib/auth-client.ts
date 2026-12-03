@@ -1,6 +1,12 @@
 import { createAuthClient } from "better-auth/react"
+import { inferAdditionalFields } from "better-auth/client/plugins"
 
-// Talks to BetterAuth on the Express server (mounted at /api/auth)
+import type { auth } from "@/lib/auth"
+
+// BetterAuth runs inside this Next.js app at /api/auth, so no baseURL is needed.
+// inferAdditionalFields gives us type-safe access to user.role.
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  plugins: [inferAdditionalFields<typeof auth>()],
 })
+
+export const { signIn, signUp, signOut, useSession } = authClient
