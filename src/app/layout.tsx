@@ -1,26 +1,31 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Inter, Sora } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-mono",
+  weight: ["500", "600"],
+  variable: "--font-sora",
 })
+
+export const metadata: Metadata = {
+  title: "Rentora | Equipment Rental Platform",
+  description:
+    "Rent construction, photography, event and farm equipment from verified owners.",
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
+    // suppressHydrationWarning: next-themes sets data-theme before React loads
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${inter.variable} ${sora.variable} antialiased`}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
