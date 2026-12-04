@@ -1,13 +1,11 @@
 import Link from "next/link"
 import { Eye, PackageOpen, PackagePlus, Pencil, Trash2 } from "lucide-react"
 
-import ActionButton from "@/components/dashboard/ActionButton"
 import ApiNotice from "@/components/dashboard/ApiNotice"
 import { CellMedia, EmptyState, Table, TableCard, Td, Th, Tr } from "@/components/dashboard/DataTable"
 import PageHeader from "@/components/dashboard/PageHeader"
 import StatusBadge from "@/components/dashboard/StatusBadge"
 import { buttonVariants } from "@/components/ui/button"
-import { deleteEquipment } from "@/lib/actions/equipment"
 import { requireRole } from "@/lib/dal"
 import { formatCurrency } from "@/lib/format"
 import { apiGet } from "@/lib/server-api"
@@ -17,6 +15,9 @@ import type { OwnerEquipment } from "@/types/dashboard"
 export const metadata = { title: "My Equipment | Rentora" }
 
 const rowLinkClass = `${rowButtonClass} hover:border-text hover:text-text`
+
+// Update and Delete are connected in the next steps; shown now so the table layout is final
+const SOON = "Coming soon"
 
 export default async function MyEquipmentPage() {
   await requireRole("owner")
@@ -40,10 +41,10 @@ export default async function MyEquipmentPage() {
           <Table>
             <thead>
               <tr>
-                <Th>Equipment</Th>
+                <Th>Equipment Name</Th>
                 <Th>Category</Th>
-                <Th className="text-right">Price</Th>
-                <Th className="text-right">Quantity</Th>
+                <Th className="text-right">Rental Price</Th>
+                <Th className="text-right">Available Quantity</Th>
                 <Th>Status</Th>
                 <Th className="text-right">Actions</Th>
               </tr>
@@ -66,21 +67,21 @@ export default async function MyEquipmentPage() {
                   <Td>
                     <div className="flex justify-end gap-2">
                       {/* Only approved items are public, so only they have a details page */}
-                      {item.status === "Approved" && (
+                      {item.status === "Approved" ? (
                         <Link href={`/equipment/${item._id}`} className={rowLinkClass}>
-                          <Eye className="size-3.5" /> View
+                          <Eye className="size-3.5" /> View Details
                         </Link>
+                      ) : (
+                        <button type="button" disabled title="Available after admin approval" className={rowButtonClass}>
+                          <Eye className="size-3.5" /> View Details
+                        </button>
                       )}
-                      <Link href={`/dashboard/owner/equipment/${item._id}/edit`} className={rowLinkClass}>
+                      <button type="button" disabled title={SOON} className={rowButtonClass}>
                         <Pencil className="size-3.5" /> Update
-                      </Link>
-                      <ActionButton
-                        action={deleteEquipment.bind(null, item._id)}
-                        label="Delete"
-                        icon={<Trash2 />}
-                        tone="danger"
-                        confirmText={`Delete “${item.name}”? This cannot be undone.`}
-                      />
+                      </button>
+                      <button type="button" disabled title={SOON} className={rowButtonClass}>
+                        <Trash2 className="size-3.5" /> Delete
+                      </button>
                     </div>
                   </Td>
                 </Tr>
