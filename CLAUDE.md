@@ -1,5 +1,17 @@
 @AGENTS.md
 
+## Project conventions (MANDATORY)
+
+- **TypeScript only:** `.tsx` for components/pages, `.ts` for logic. No `.js`/`.jsx` files.
+- **Folders:** only routes live under `src/app/`. Everything else is at the repo root: `components/`, `lib/`, `types/`, `hooks/`, `public/`. The `@/` alias points to the repo root (`@/components/...`, `@/lib/...`). Never create `src/components` or `src/lib`.
+- **Dashboard routes** (keep these paths):
+  - Customer: `/dashboard/client` (My Rentals), `/dashboard/client/favorites`
+  - Owner: `/dashboard/owner`, `/dashboard/owner/add-equipment`, `/dashboard/owner/equipment`, `/dashboard/owner/equipment/[id]/edit`, `/dashboard/owner/rentals`
+  - Admin: `/dashboard/admin`, `/dashboard/admin/users`, `/dashboard/admin/equipment`, `/dashboard/admin/rentals`
+  - Shared: `/dashboard/profile`; `/dashboard` itself redirects to the role's home (`getDashboardPath` in `lib/roles.ts`).
+- **Sidebar:** `components/dashboard/DashboardShell.tsx` (drawer state) → `Sidebar`, `SidebarLink`, `MobileTopbar`, `UserCard`. Menus: `customerMenu` in `lib/dashboardMenu.ts`; per-role map `DASHBOARD_NAV` in `lib/dashboard-nav.ts`.
+- **Route guards (server, `lib/dal.ts`):** `src/app/dashboard/layout.tsx` calls `requireUser()`; every role page also calls `requireRole("customer" | "owner" | "admin")` at the top, because layouts don't re-run on client navigation. Shared pages (profile) call `requireUser(path)`. Client components may read `useSession()` for display only, never for access control.
+
 ## Design System — Industrial Amber (MANDATORY)
 
 Apply to every UI in this project. Every page must look like the same product: same heading, button, card, spacing and colors in light and dark mode.
