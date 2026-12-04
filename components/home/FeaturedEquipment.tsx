@@ -27,9 +27,9 @@ export default async function FeaturedEquipment() {
           No featured equipment yet. Check back soon.
         </p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {equipment.map((item, index) => (
-            <FadeIn key={item._id} delay={index * 0.05}>
+            <FadeIn key={item._id} delay={index * 0.05} className="h-full">
               <EquipmentCard equipment={item} />
             </FadeIn>
           ))}
