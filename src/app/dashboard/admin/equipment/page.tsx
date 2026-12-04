@@ -84,7 +84,7 @@ export default async function AdminEquipmentPage() {
                         label="Delete"
                         icon={<Trash2 />}
                         tone="danger"
-                        confirmText={`Delete “${item.name}”? This cannot be undone.`}
+                        confirmText={`Delete ${item.name}? This can't be undone.`}
                       />
                     </div>
                   </Td>

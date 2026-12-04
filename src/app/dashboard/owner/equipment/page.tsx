@@ -1,11 +1,13 @@
 import Link from "next/link"
 import { Eye, PackageOpen, PackagePlus, Pencil, Trash2 } from "lucide-react"
 
+import ActionButton from "@/components/dashboard/ActionButton"
 import ApiNotice from "@/components/dashboard/ApiNotice"
 import { CellMedia, EmptyState, Table, TableCard, Td, Th, Tr } from "@/components/dashboard/DataTable"
 import PageHeader from "@/components/dashboard/PageHeader"
 import StatusBadge from "@/components/dashboard/StatusBadge"
 import { buttonVariants } from "@/components/ui/button"
+import { deleteEquipment } from "@/lib/actions/equipment"
 import { requireRole } from "@/lib/dal"
 import { formatCurrency } from "@/lib/format"
 import { apiGet } from "@/lib/server-api"
@@ -15,9 +17,6 @@ import type { OwnerEquipment } from "@/types/dashboard"
 export const metadata = { title: "My Equipment | Rentora" }
 
 const rowLinkClass = `${rowButtonClass} hover:border-text hover:text-text`
-
-// Delete is connected in the next step; shown now so the table layout is final
-const SOON = "Coming soon"
 
 export default async function MyEquipmentPage() {
   await requireRole("owner")
@@ -79,9 +78,13 @@ export default async function MyEquipmentPage() {
                       <Link href={`/dashboard/owner/equipment/${item._id}/edit`} className={rowLinkClass}>
                         <Pencil className="size-3.5" /> Update
                       </Link>
-                      <button type="button" disabled title={SOON} className={rowButtonClass}>
-                        <Trash2 className="size-3.5" /> Delete
-                      </button>
+                      <ActionButton
+                        action={deleteEquipment.bind(null, item._id)}
+                        label="Delete"
+                        icon={<Trash2 />}
+                        tone="danger"
+                        confirmText={`Delete ${item.name}? This can't be undone.`}
+                      />
                     </div>
                   </Td>
                 </Tr>
