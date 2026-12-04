@@ -4,7 +4,7 @@ import EquipmentCard from "@/components/equipment/EquipmentCard"
 import FadeIn from "@/components/shared/FadeIn"
 import Section from "@/components/shared/Section"
 import SectionHeading from "@/components/shared/SectionHeading"
-import { getFeaturedEquipment } from "@/lib/api"
+import { getFeaturedEquipment } from "@/lib/api/equipment"
 
 export default async function FeaturedEquipment() {
   const equipment = await getFeaturedEquipment()
