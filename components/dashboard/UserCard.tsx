@@ -1,11 +1,11 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { LogIn, LogOut } from "lucide-react"
 
 import StatusBadge from "@/components/dashboard/StatusBadge"
+import UserAvatar from "@/components/shared/UserAvatar"
 import { buttonVariants } from "@/components/ui/button"
 import { signOut, useSession } from "@/lib/auth-client"
 import { toRole } from "@/lib/roles"
@@ -47,13 +47,7 @@ export default function UserCard() {
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-3 rounded-lg px-3 py-2">
-        {image ? (
-          <Image src={image} alt="" width={36} height={36} unoptimized className="size-9 rounded-full object-cover" />
-        ) : (
-          <span className="grid size-9 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent">
-            {name.charAt(0).toUpperCase()}
-          </span>
-        )}
+        <UserAvatar name={name} image={image} className="size-9 bg-accent text-sm text-on-accent" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{name}</p>
           <StatusBadge status={toRole(role)} />

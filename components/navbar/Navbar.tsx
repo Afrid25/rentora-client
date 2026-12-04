@@ -1,11 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Menu, X } from "lucide-react"
 
+import UserAvatar from "@/components/shared/UserAvatar"
 import { buttonVariants } from "@/components/ui/button"
 import { signOut, useSession } from "@/lib/auth-client"
 import { NAV_LINKS } from "@/lib/data/home"
@@ -54,13 +54,7 @@ export default function Navbar() {
     <>
       {/* Photo + role, so users always see who they are logged in as */}
       <Link href="/dashboard" onClick={closeMenu} className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 hover:bg-on-primary/10">
-        {session.user.image ? (
-          <Image src={session.user.image} alt="" width={32} height={32} unoptimized className="size-8 rounded-full object-cover" />
-        ) : (
-          <span className="grid size-8 place-items-center rounded-full bg-accent text-sm font-semibold text-on-accent">
-            {session.user.name.charAt(0).toUpperCase()}
-          </span>
-        )}
+        <UserAvatar name={session.user.name} image={session.user.image} className="size-8 bg-accent text-xs text-on-accent" />
         <span className="rounded-full bg-on-primary/10 px-2 py-0.5 text-xs font-semibold text-accent capitalize">
           {session.user.role}
         </span>

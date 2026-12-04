@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react"
 
+import UserAvatar from "@/components/shared/UserAvatar"
 import { cn } from "@/lib/utils"
 
 // Small table kit so every dashboard table looks the same.
@@ -45,11 +46,13 @@ export function Td({ children, className }: { children: React.ReactNode; classNa
 export function CellMedia({ image, title, subtitle, isRound = false }: { image?: string; title: string; subtitle?: string; isRound?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      {image ? (
+      {isRound ? (
+        <UserAvatar name={title} image={image} className="size-10 border bg-surface-2 text-sm" />
+      ) : image ? (
         // eslint-disable-next-line @next/next/no-img-element -- images come from any host (imgbb, Google avatars, pasted links)
-        <img src={image} alt="" className={cn("size-10 shrink-0 border object-cover", isRound ? "rounded-full" : "rounded-lg")} />
+        <img src={image} alt="" className="size-10 shrink-0 rounded-lg border object-cover" />
       ) : (
-        <span className={cn("grid size-10 shrink-0 place-items-center bg-surface-2 font-semibold", isRound ? "rounded-full" : "rounded-lg")}>
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 font-semibold">
           {title.charAt(0).toUpperCase()}
         </span>
       )}

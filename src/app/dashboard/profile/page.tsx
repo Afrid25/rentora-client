@@ -3,6 +3,7 @@ import { CalendarDays, Mail, MapPin, Phone } from "lucide-react"
 import PageHeader from "@/components/dashboard/PageHeader"
 import ProfileForm from "@/components/dashboard/ProfileForm"
 import StatusBadge from "@/components/dashboard/StatusBadge"
+import UserAvatar from "@/components/shared/UserAvatar"
 import { requireUser } from "@/lib/dal"
 import { ROLE_LABELS } from "@/lib/dashboard-nav"
 import { formatDate } from "@/lib/format"
@@ -31,14 +32,7 @@ export default async function ProfilePage() {
         <aside className="h-fit overflow-hidden rounded-xl border bg-surface">
           <div className="h-20 bg-primary" />
           <div className="-mt-10 px-6 pb-6">
-            {user.image ? (
-              // eslint-disable-next-line @next/next/no-img-element -- avatar can come from any host
-              <img src={user.image} alt="" className="size-20 rounded-full border-4 border-surface object-cover" />
-            ) : (
-              <span className="grid size-20 place-items-center rounded-full border-4 border-surface bg-accent font-heading text-2xl font-semibold text-on-accent">
-                {user.name.charAt(0).toUpperCase()}
-              </span>
-            )}
+            <UserAvatar name={user.name} image={user.image} className="size-20 border-4 border-surface bg-accent font-heading text-2xl text-on-accent" />
             <h2 className="mt-3 text-xl">{user.name}</h2>
             <div className="mt-2">
               <StatusBadge status={role} />
