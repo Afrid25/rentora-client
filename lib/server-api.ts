@@ -15,10 +15,12 @@ import type { ActionResult } from "@/types/dashboard"
 //             POST /equipment, GET|PATCH|DELETE /equipment/:id
 //   admin:    GET /admin/stats, GET /admin/equipment, GET /admin/rentals,
 //             PATCH /admin/equipment/:id/status, DELETE /equipment/:id
+//   any user: GET /equipment/:id; customer: POST /bookings/check-availability
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL
 
-export type ApiResult<T> = { data: T; error: string | null }
+// status: the HTTP status from the API (0 when it could not be reached)
+export type ApiResult<T> = { data: T; error: string | null; status: number }
 
 async function authHeaders(): Promise<Record<string, string>> {
   const { token } = await auth.api.getToken({ headers: await headers() })
@@ -33,14 +35,14 @@ async function readError(res: Response): Promise<string> {
 // GET that never throws: on failure the page still renders with `fallback`
 // and can show `error` in a small notice.
 export async function apiGet<T>(path: string, fallback: T): Promise<ApiResult<T>> {
-  if (!API_URL) return { data: fallback, error: "The API server is not connected yet (NEXT_PUBLIC_API_URL is missing)." }
+  if (!API_URL) return { data: fallback, error: "The API server is not connected yet (NEXT_PUBLIC_API_URL is missing).", status: 0 }
 
   try {
     const res = await fetch(`${API_URL}${path}`, { headers: await authHeaders(), cache: "no-store" })
-    if (!res.ok) return { data: fallback, error: await readError(res) }
-    return { data: (await res.json()) as T, error: null }
+    if (!res.ok) return { data: fallback, error: await readError(res), status: res.status }
+    return { data: (await res.json()) as T, error: null, status: res.status }
   } catch {
-    return { data: fallback, error: "Could not reach the API server. Showing no data for now." }
+    return { data: fallback, error: "Could not reach the API server. Showing no data for now.", status: 0 }
   }
 }
 
@@ -63,5 +65,22 @@ export async function apiSend(
     return { ok: true, message: successMessage }
   } catch {
     return { ok: false, message: "Could not reach the API server. Please try again." }
+  }
+}
+
+// POST that returns the API's JSON (e.g. an availability check), used by server actions
+export async function apiPost<T>(path: string, body: unknown): Promise<{ data: T | null; error: string | null }> {
+  if (!API_URL) return { data: null, error: "The API server is not connected yet (NEXT_PUBLIC_API_URL is missing)." }
+
+  try {
+    const res = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers: { ...(await authHeaders()), "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })
+    if (!res.ok) return { data: null, error: await readError(res) }
+    return { data: (await res.json()) as T, error: null }
+  } catch {
+    return { data: null, error: "Could not reach the API server. Please try again." }
   }
 }

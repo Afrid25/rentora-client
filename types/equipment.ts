@@ -33,3 +33,21 @@ export interface EquipmentList {
   page: number
   totalPages: number
 }
+
+// GET /equipment/:id (details page, logged-in users only)
+export interface EquipmentDetails extends Equipment {
+  description: string
+  terms: string
+  condition?: string
+  brand?: string
+  model?: string
+  owner: { name: string; email: string; image?: string }
+}
+
+// POST /bookings/check-availability response (total worked out by the server)
+export interface AvailabilityResult {
+  available: boolean
+  availableQuantity: number
+  rentalUnits: number
+  totalAmount: number
+}
