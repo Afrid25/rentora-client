@@ -16,7 +16,7 @@ export const metadata = { title: "My Equipment | Rentora" }
 
 const rowLinkClass = `${rowButtonClass} hover:border-text hover:text-text`
 
-// Update and Delete are connected in the next steps; shown now so the table layout is final
+// Delete is connected in the next step; shown now so the table layout is final
 const SOON = "Coming soon"
 
 export default async function MyEquipmentPage() {
@@ -76,9 +76,9 @@ export default async function MyEquipmentPage() {
                           <Eye className="size-3.5" /> View Details
                         </button>
                       )}
-                      <button type="button" disabled title={SOON} className={rowButtonClass}>
+                      <Link href={`/dashboard/owner/equipment/${item._id}/edit`} className={rowLinkClass}>
                         <Pencil className="size-3.5" /> Update
-                      </button>
+                      </Link>
                       <button type="button" disabled title={SOON} className={rowButtonClass}>
                         <Trash2 className="size-3.5" /> Delete
                       </button>

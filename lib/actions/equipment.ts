@@ -62,9 +62,12 @@ export async function updateEquipment(id: string, input: EquipmentInput): Promis
     `/equipment/${encodeURIComponent(id)}`,
     "PATCH",
     { ...parsed.data, status: "Pending" },
-    "Equipment updated and sent for re-approval"
+    "Equipment updated, waiting for approval"
   )
-  if (result.ok) revalidatePath("/dashboard/owner/equipment")
+  if (result.ok) {
+    revalidatePath("/dashboard/owner/equipment")
+    revalidatePath(`/dashboard/owner/equipment/${id}/edit`)
+  }
   return result
 }
 

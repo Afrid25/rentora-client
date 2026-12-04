@@ -13,7 +13,10 @@ export const metadata = { title: "Update Equipment | Rentora" }
 export default async function EditEquipmentPage({ params }: { params: Promise<{ id: string }> }) {
   await requireRole("owner")
   const { id } = await params
-  const { data: item, error } = await apiGet<OwnerEquipment | null>(`/equipment/${encodeURIComponent(id)}`, null)
+  // Read from the owner's own list: it has every status (the public
+  // GET /equipment/:id only returns approved items) and only this owner's items.
+  const { data: items, error } = await apiGet<OwnerEquipment[]>("/owner/equipment", [])
+  const item = items.find((equipment) => equipment._id === id)
 
   if (error) {
     return (
