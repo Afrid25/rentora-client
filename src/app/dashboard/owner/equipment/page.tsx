@@ -77,7 +77,7 @@ export default async function MyEquipmentPage() {
                       <ActionButton
                         action={deleteEquipment.bind(null, item._id)}
                         label="Delete"
-                        icon={Trash2}
+                        icon={<Trash2 />}
                         tone="danger"
                         confirmText={`Delete “${item.name}”? This cannot be undone.`}
                       />

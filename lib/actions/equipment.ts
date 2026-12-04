@@ -82,9 +82,10 @@ export async function deleteEquipment(id: string): Promise<ActionResult> {
   return result
 }
 
-const statusSchema = z.enum(["Approved", "Rejected", "Pending"])
+// The API takes lowercase review values: PATCH /admin/equipment/:id/status { status }
+const statusSchema = z.enum(["approved", "rejected"])
 
-export async function setEquipmentStatus(id: string, status: string): Promise<ActionResult> {
+export async function setEquipmentStatus(id: string, status: "approved" | "rejected"): Promise<ActionResult> {
   await requireRole("admin")
   const parsed = statusSchema.safeParse(status)
   if (!parsed.success) return { ok: false, message: "Invalid status" }
@@ -93,7 +94,7 @@ export async function setEquipmentStatus(id: string, status: string): Promise<Ac
     `/admin/equipment/${encodeURIComponent(id)}/status`,
     "PATCH",
     { status: parsed.data },
-    `Equipment ${parsed.data.toLowerCase()}`
+    `Equipment ${parsed.data}`
   )
   if (result.ok) revalidatePath("/dashboard/admin/equipment")
   return result

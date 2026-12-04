@@ -2,6 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
+import { formatCurrency } from "@/lib/format"
 import type { MonthlyPoint } from "@/types/dashboard"
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
 }
 
 function formatValue(value: number, isCurrency: boolean) {
-  return isCurrency ? `$${value.toLocaleString("en-US")}` : value.toLocaleString("en-US")
+  return isCurrency ? formatCurrency(value) : value.toLocaleString("en-US")
 }
 
 // Single-series bar chart in the first chart colour (amber).
@@ -45,7 +46,7 @@ export default function MonthlyChart({ title, description, data, valueLabel, isC
               tickLine={false}
               axisLine={false}
               tick={{ fill: "var(--muted)", fontSize: 12 }}
-              tickFormatter={(value: number) => (isCurrency ? `$${value}` : String(value))}
+              tickFormatter={(value: number) => (isCurrency ? formatCurrency(value) : String(value))}
             />
             <Tooltip
               cursor={{ fill: "var(--surface-2)" }}

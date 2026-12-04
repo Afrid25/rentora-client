@@ -55,7 +55,7 @@ export default async function AdminUsersPage() {
                           <ActionButton
                             action={deleteUser.bind(null, user.id)}
                             label="Delete"
-                            icon={Trash2}
+                            icon={<Trash2 />}
                             tone="danger"
                             confirmText={`Delete ${user.name}'s account? They will be logged out and cannot log in again.`}
                           />

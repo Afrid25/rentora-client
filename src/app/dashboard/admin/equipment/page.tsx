@@ -69,10 +69,10 @@ export default async function AdminEquipmentPage() {
                   <Td>
                     <div className="flex justify-end gap-2">
                       {item.status !== "Approved" && (
-                        <ActionButton action={setEquipmentStatus.bind(null, item._id, "Approved")} label="Approve" icon={Check} tone="success" />
+                        <ActionButton action={setEquipmentStatus.bind(null, item._id, "approved")} label="Approve" icon={<Check />} tone="success" />
                       )}
                       {item.status !== "Rejected" && (
-                        <ActionButton action={setEquipmentStatus.bind(null, item._id, "Rejected")} label="Reject" icon={X} tone="danger" />
+                        <ActionButton action={setEquipmentStatus.bind(null, item._id, "rejected")} label="Reject" icon={<X />} tone="danger" />
                       )}
                       {item.status === "Approved" && (
                         <Link href={`/equipment/${item._id}`} className={`${rowButtonClass} hover:border-text hover:text-text`}>
@@ -82,7 +82,7 @@ export default async function AdminEquipmentPage() {
                       <ActionButton
                         action={deleteEquipment.bind(null, item._id)}
                         label="Delete"
-                        icon={Trash2}
+                        icon={<Trash2 />}
                         tone="danger"
                         confirmText={`Delete “${item.name}”? This cannot be undone.`}
                       />

@@ -140,7 +140,7 @@ export default function EquipmentForm({ saveAction, initial = EMPTY, submitLabel
       </FormCard>
 
       <FormCard title="Pricing & availability" description="Price is per rental period. Quantity is how many units you can rent out.">
-        <Field label="Price (USD)" htmlFor="price">
+        <Field label="Price (৳ BDT)" htmlFor="price">
           <input
             id="price"
             type="number"
@@ -197,7 +197,7 @@ export default function EquipmentForm({ saveAction, initial = EMPTY, submitLabel
           <textarea
             id="terms"
             required
-            placeholder="e.g. Security deposit of $200. Renter covers fuel. Damage is charged at repair cost."
+            placeholder="e.g. Security deposit of ৳5,000. Renter covers fuel. Damage is charged at repair cost."
             value={form.terms}
             onChange={text("terms")}
             disabled={isBusy}

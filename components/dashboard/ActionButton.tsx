@@ -1,7 +1,6 @@
 "use client"
 
-import { useTransition } from "react"
-import type { LucideIcon } from "lucide-react"
+import { useTransition, type ReactNode } from "react"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -13,7 +12,9 @@ type Props = {
   /** A server action with its arguments already bound, e.g. deleteEquipment.bind(null, id) */
   action: () => Promise<ActionResult>
   label: string
-  icon: LucideIcon
+  /** A rendered icon element, e.g. <Trash2 />. Must be an element, not the component itself,
+   *  because component functions can't be passed from Server to Client Components. */
+  icon: ReactNode
   tone?: "neutral" | "success" | "danger"
   /** Ask before running (for destructive actions) */
   confirmText?: string
@@ -26,7 +27,7 @@ const TONE_CLASS = {
 }
 
 // Small icon+label button used in table rows (Approve, Reject, Delete, Remove ...)
-export default function ActionButton({ action, label, icon: Icon, tone = "neutral", confirmText }: Props) {
+export default function ActionButton({ action, label, icon, tone = "neutral", confirmText }: Props) {
   const [isPending, startTransition] = useTransition()
 
   function handleClick() {
@@ -49,7 +50,11 @@ export default function ActionButton({ action, label, icon: Icon, tone = "neutra
         TONE_CLASS[tone]
       )}
     >
-      {isPending ? <Loader2 className="size-3.5 animate-spin" /> : <Icon className="size-3.5" />}
+      {isPending ? (
+        <Loader2 className="size-3.5 animate-spin" />
+      ) : (
+        <span className="inline-flex [&>svg]:size-3.5">{icon}</span>
+      )}
       {label}
     </button>
   )

@@ -1,8 +1,11 @@
-const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+// Prices are in Bangladeshi Taka. Intl prints "BDT 1,000" in English locales, so the ৳ sign is added by hand.
+const TAKA = "৳"
+const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
 const date = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric" })
 
+// 18000 -> "৳18,000" (shared by every dashboard page, table and chart)
 export function formatCurrency(amount: number): string {
-  return currency.format(amount)
+  return `${TAKA}${number.format(amount)}`
 }
 
 export function formatDate(value: string | Date): string {

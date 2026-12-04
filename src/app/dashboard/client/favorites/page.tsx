@@ -69,7 +69,7 @@ export default async function FavoritesPage() {
                       <ActionButton
                         action={removeFavorite.bind(null, _id)}
                         label="Remove"
-                        icon={Trash2}
+                        icon={<Trash2 />}
                         tone="danger"
                       />
                     </div>
