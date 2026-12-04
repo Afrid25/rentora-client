@@ -19,6 +19,17 @@ export function isValidUrl(value: string): boolean {
   }
 }
 
+// Image links must be https: http images are blocked as mixed content on an https site
+export function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:"
+  } catch {
+    return false
+  }
+}
+
+export const IMAGE_LOAD_ERROR = "Image can't be loaded — use a direct image link"
+
 // Where to go after login:
 // - ?redirect=/equipment/123 in the address bar wins (user came from a private page)
 // - otherwise the fallback, e.g. the user's own dashboard

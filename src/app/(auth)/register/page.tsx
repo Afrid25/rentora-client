@@ -19,11 +19,12 @@ import {
 } from "lucide-react"
 
 import AuthShell from "@/components/auth/AuthShell"
+import ImagePreview from "@/components/forms/ImagePreview"
 import { Button } from "@/components/ui/button"
 import { signIn, signUp } from "@/lib/auth-client"
 import { inputClass, inputIconClass } from "@/lib/styles"
 import { getDashboardPath } from "@/lib/roles"
-import { getRedirectPath, isValidUrl, validatePassword } from "@/lib/validation"
+import { getRedirectPath, IMAGE_LOAD_ERROR, isHttpsUrl, validatePassword } from "@/lib/validation"
 
 type SignUpRole = "customer" | "owner"
 
@@ -45,6 +46,11 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  // The photo link that failed to load; a new link resets it automatically
+  const [brokenPhoto, setBrokenPhoto] = useState("")
+
+  const isPhotoBroken = photo !== "" && brokenPhoto === photo
+  const hasPhotoPreview = isHttpsUrl(photo) && !isPhotoBroken
 
   // Show the error under the title and as a toast
   function showError(message: string) {
@@ -61,7 +67,7 @@ export default function RegisterPage() {
     const passwordError = validatePassword(password)
     if (passwordError) return showError(passwordError)
     if (password !== confirmPassword) return showError("Passwords do not match")
-    if (!isValidUrl(photo)) return showError("Please paste a valid image link for your profile photo")
+    if (!isHttpsUrl(photo)) return showError("Please paste an https image link for your profile photo")
 
     setLoading(true)
 
@@ -146,19 +152,24 @@ export default function RegisterPage() {
 
         <div className="space-y-1.5">
           <label htmlFor="photo" className="text-sm font-medium">Profile photo link</label>
-          <div className="relative">
-            <ImageIcon className={inputIconClass} />
-            <input
-              id="photo"
-              type="url"
-              placeholder="https://example.com/photo.jpg"
-              required
-              disabled={loading}
-              value={photo}
-              onChange={(event) => setPhoto(event.target.value)}
-              className={inputClass}
-            />
+          <div className="flex items-center gap-4">
+            <ImagePreview src={photo} isVisible={hasPhotoPreview} onError={() => setBrokenPhoto(photo)} />
+            <div className="relative flex-1">
+              <ImageIcon className={inputIconClass} />
+              <input
+                id="photo"
+                type="url"
+                placeholder="https://i.ibb.co/.../photo.jpg"
+                required
+                disabled={loading}
+                value={photo}
+                onChange={(event) => setPhoto(event.target.value.trim())}
+                className={inputClass}
+              />
+            </div>
           </div>
+          {photo && !isHttpsUrl(photo) && <p className="text-xs text-danger">Use a link that starts with https://</p>}
+          {isPhotoBroken && <p className="text-xs text-danger">{IMAGE_LOAD_ERROR}</p>}
         </div>
 
         <div className="space-y-1.5">

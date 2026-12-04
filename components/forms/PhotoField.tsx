@@ -1,14 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
-import { ImageIcon, Link2, Loader2, UploadCloud, X } from "lucide-react"
+import { Link2, Loader2, UploadCloud, X } from "lucide-react"
 import { toast } from "sonner"
 
+import ImagePreview from "@/components/forms/ImagePreview"
 import { dataUrlToFile, uploadImage } from "@/lib/imgbb"
 import { inputClass, inputIconClass } from "@/lib/styles"
 import { cn } from "@/lib/utils"
-import { isValidUrl } from "@/lib/validation"
+import { IMAGE_LOAD_ERROR, isHttpsUrl, isValidUrl } from "@/lib/validation"
 
 type Props = {
   id: string
@@ -49,7 +49,7 @@ export default function PhotoField({
   // The URL that failed to load. Comparing with value means a new link resets it.
   const [brokenUrl, setBrokenUrl] = useState("")
 
-  const hasPreview = isValidUrl(value) && brokenUrl !== value
+  const hasPreview = isHttpsUrl(value) && brokenUrl !== value
   const isBusy = isDisabled || isUploading
 
   async function upload(file: File) {
@@ -100,31 +100,16 @@ export default function PhotoField({
     onChange(normalizeImageLink(text))
   }
 
-  const previewBox =
-    shape === "avatar" ? "size-20 rounded-full" : "aspect-[4/3] w-32 rounded-lg"
-
   return (
     <div className="space-y-2">
       <span className="text-sm font-medium">{label}</span>
 
       <div className="flex items-center gap-4">
         {/* Preview */}
-        <div className={`relative grid shrink-0 place-items-center overflow-hidden border bg-surface-2 ${previewBox}`}>
-          {hasPreview ? (
-            <Image
-              src={value}
-              alt="Selected photo preview"
-              fill
-              sizes="128px"
-              unoptimized
-              onError={() => setBrokenUrl(value)}
-              className="object-cover"
-            />
-          ) : (
-            <ImageIcon className="size-6 text-muted" />
-          )}
+        <div className="relative shrink-0">
+          <ImagePreview src={value} isVisible={hasPreview} shape={shape} onError={() => setBrokenUrl(value)} />
           {isUploading && (
-            <div className="absolute inset-0 grid place-items-center bg-primary/60">
+            <div className={cn("absolute inset-0 grid place-items-center bg-primary/60", shape === "avatar" ? "rounded-full" : "rounded-lg")}>
               <Loader2 className="size-5 animate-spin text-on-primary" />
             </div>
           )}
@@ -181,13 +166,11 @@ export default function PhotoField({
         )}
       </div>
 
-      {value && !isValidUrl(value) && (
+      {value && !isHttpsUrl(value) && (
         <p className="text-xs text-danger">Use a link that starts with https://</p>
       )}
       {brokenUrl === value && value !== "" && (
-        <p className="text-xs text-danger">
-          This link is not a picture. Right-click the image → “Copy image address”, or upload it instead.
-        </p>
+        <p className="text-xs text-danger">{IMAGE_LOAD_ERROR}</p>
       )}
     </div>
   )
