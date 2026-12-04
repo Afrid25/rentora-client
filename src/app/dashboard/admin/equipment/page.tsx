@@ -74,11 +74,9 @@ export default async function AdminEquipmentPage() {
                       {item.status !== "Rejected" && (
                         <ActionButton action={setEquipmentStatus.bind(null, item._id, "rejected")} label="Reject" icon={<X />} tone="danger" />
                       )}
-                      {item.status === "Approved" && (
-                        <Link href={`/equipment/${item._id}`} className={`${rowButtonClass} hover:border-text hover:text-text`}>
-                          <Eye className="size-3.5" /> View
-                        </Link>
-                      )}
+                      <Link href={`/equipment/${item._id}`} className={`${rowButtonClass} hover:border-text hover:text-text`}>
+                        <Eye className="size-3.5" /> View Details
+                      </Link>
                       <ActionButton
                         action={deleteEquipment.bind(null, item._id)}
                         label="Delete"

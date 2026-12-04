@@ -65,16 +65,10 @@ export default async function MyEquipmentPage() {
                   </Td>
                   <Td>
                     <div className="flex justify-end gap-2">
-                      {/* Only approved items are public, so only they have a details page */}
-                      {item.status === "Approved" ? (
-                        <Link href={`/equipment/${item._id}`} className={rowLinkClass}>
-                          <Eye className="size-3.5" /> View Details
-                        </Link>
-                      ) : (
-                        <button type="button" disabled title="Available after admin approval" className={rowButtonClass}>
-                          <Eye className="size-3.5" /> View Details
-                        </button>
-                      )}
+                      {/* Every status opens: non-approved items show a review banner to their owner */}
+                      <Link href={`/equipment/${item._id}`} className={rowLinkClass}>
+                        <Eye className="size-3.5" /> View Details
+                      </Link>
                       <Link href={`/dashboard/owner/equipment/${item._id}/edit`} className={rowLinkClass}>
                         <Pencil className="size-3.5" /> Update
                       </Link>

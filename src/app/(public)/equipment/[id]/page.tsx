@@ -7,6 +7,7 @@ import BookNowModal from "@/components/booking/BookNowModal"
 import ApiNotice from "@/components/dashboard/ApiNotice"
 import FavoriteButton from "@/components/equipment/FavoriteButton"
 import OwnerCard from "@/components/equipment/OwnerCard"
+import ReviewStatusBanner from "@/components/equipment/ReviewStatusBanner"
 import { requireUser } from "@/lib/dal"
 import { formatCurrency } from "@/lib/format"
 import { apiGet } from "@/lib/server-api"
@@ -52,6 +53,9 @@ export default async function EquipmentDetailsPage({ params }: Props) {
   const isAvailable = equipment.quantity > 0
   const isCustomer = user.role === "customer"
   const facts = getFacts(equipment)
+  // Pending/Rejected items only reach the owner or an admin (the API returns 404 to others)
+  const reviewStatus = equipment.status === "Approved" ? null : equipment.status
+  const editHref = user.role === "owner" ? `/dashboard/owner/equipment/${equipment._id}/edit` : null
   const bookingNote = !isCustomer
     ? "Only customer accounts can book equipment."
     : !isAvailable
@@ -63,6 +67,8 @@ export default async function EquipmentDetailsPage({ params }: Props) {
       <Link href="/equipment" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-text">
         <ArrowLeft className="size-4" /> All equipment
       </Link>
+
+      {reviewStatus && <ReviewStatusBanner status={reviewStatus} editHref={editHref} />}
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:self-start">
@@ -108,18 +114,23 @@ export default async function EquipmentDetailsPage({ params }: Props) {
             ))}
           </dl>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <BookNowModal
-              equipmentId={equipment._id}
-              name={equipment.name}
-              price={equipment.price}
-              rentalType={equipment.rentalType}
-              availableQuantity={equipment.quantity}
-              isDisabled={bookingNote !== null}
-            />
-            <FavoriteButton />
-          </div>
-          {bookingNote && <p className="mt-3 text-sm text-muted">{bookingNote}</p>}
+          {/* Booking and favorites only make sense once the listing is public */}
+          {!reviewStatus && (
+            <>
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <BookNowModal
+                  equipmentId={equipment._id}
+                  name={equipment.name}
+                  price={equipment.price}
+                  rentalType={equipment.rentalType}
+                  availableQuantity={equipment.quantity}
+                  isDisabled={bookingNote !== null}
+                />
+                <FavoriteButton />
+              </div>
+              {bookingNote && <p className="mt-3 text-sm text-muted">{bookingNote}</p>}
+            </>
+          )}
 
           <div className="mt-8">
             <OwnerCard owner={equipment.owner} />

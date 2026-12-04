@@ -36,6 +36,7 @@ export interface EquipmentList {
 
 // GET /equipment/:id (details page, logged-in users only)
 export interface EquipmentDetails extends Equipment {
+  status: "Pending" | "Approved" | "Rejected"
   description: string
   terms: string
   condition?: string
