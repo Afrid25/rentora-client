@@ -11,8 +11,6 @@ export default async function DashboardLayout({
   const user = await requireUser()
 
   return (
-    <DashboardShell user={{ name: user.name, email: user.email, image: user.image, role: toRole(user.role) }}>
-      {children}
-    </DashboardShell>
+    <DashboardShell role={toRole(user.role)}>{children}</DashboardShell>
   )
 }

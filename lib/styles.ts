@@ -16,3 +16,7 @@ export const textareaClass =
 // Small bordered button/link inside table rows (View, Edit, Remove ...)
 export const rowButtonClass =
   "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium text-muted transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50"
+
+// Quiet link/button at the bottom of the dashboard sidebar (Logout, Back to home)
+export const sidebarExitClass =
+  "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-on-primary/75 transition-colors duration-150 hover:bg-on-primary/5 hover:text-on-primary"

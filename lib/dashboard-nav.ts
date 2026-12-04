@@ -1,29 +1,15 @@
-import {
-  CalendarClock,
-  ClipboardList,
-  Heart,
-  LayoutDashboard,
-  type LucideIcon,
-  PackagePlus,
-  Package,
-  Receipt,
-  UserCircle,
-  Users,
-} from "lucide-react"
+import { ClipboardList, LayoutDashboard, PackagePlus, Package, Receipt, UserCircle, Users } from "lucide-react"
 
+import { customerMenu, type MenuItem } from "@/lib/dashboardMenu"
 import type { Role } from "@/lib/roles"
 
-export type DashboardLink = { label: string; href: string; icon: LucideIcon }
+export type DashboardLink = MenuItem
 
 const PROFILE_LINK: DashboardLink = { label: "My Profile", href: "/dashboard/profile", icon: UserCircle }
 
 // Sidebar links for each role. Order = order in the sidebar.
 export const DASHBOARD_NAV: Record<Role, DashboardLink[]> = {
-  customer: [
-    { label: "My Rentals", href: "/dashboard/client", icon: CalendarClock },
-    { label: "Favorites", href: "/dashboard/client/favorites", icon: Heart },
-    PROFILE_LINK,
-  ],
+  customer: customerMenu,
   owner: [
     { label: "Overview", href: "/dashboard/owner", icon: LayoutDashboard },
     { label: "Add Equipment", href: "/dashboard/owner/add-equipment", icon: PackagePlus },
