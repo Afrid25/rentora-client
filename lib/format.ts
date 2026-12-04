@@ -25,3 +25,11 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export function fillMonths(points: { month: string; value: number }[]) {
   return MONTHS.map((month) => ({ month, value: points.find((p) => p.month === month)?.value ?? 0 }))
 }
+
+// How many price periods a rental covers (same rule as the server):
+// Daily = days, Weekly = started weeks, Monthly = started 30-day months
+export function rentalUnits(rentalType: string, days: number): number {
+  if (rentalType === "Weekly") return Math.ceil(days / 7)
+  if (rentalType === "Monthly") return Math.ceil(days / 30)
+  return days
+}

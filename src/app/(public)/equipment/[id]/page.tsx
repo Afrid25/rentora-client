@@ -1,10 +1,10 @@
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, CalendarCheck, CalendarClock, MapPin, Package, ShieldCheck, Tag, Wrench } from "lucide-react"
+import { ArrowLeft, CalendarClock, MapPin, Package, ShieldCheck, Tag, Wrench } from "lucide-react"
 
+import BookNowModal from "@/components/booking/BookNowModal"
 import ApiNotice from "@/components/dashboard/ApiNotice"
-import { buttonVariants } from "@/components/ui/button"
 import FavoriteButton from "@/components/equipment/FavoriteButton"
 import OwnerCard from "@/components/equipment/OwnerCard"
 import { requireUser } from "@/lib/dal"
@@ -109,9 +109,14 @@ export default async function EquipmentDetailsPage({ params }: Props) {
           </dl>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <button type="button" disabled={bookingNote !== null} className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}>
-              <CalendarCheck /> Book Now
-            </button>
+            <BookNowModal
+              equipmentId={equipment._id}
+              name={equipment.name}
+              price={equipment.price}
+              rentalType={equipment.rentalType}
+              availableQuantity={equipment.quantity}
+              isDisabled={bookingNote !== null}
+            />
             <FavoriteButton />
           </div>
           {bookingNote && <p className="mt-3 text-sm text-muted">{bookingNote}</p>}

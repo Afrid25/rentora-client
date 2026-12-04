@@ -9,13 +9,11 @@ import PhotoField from "@/components/forms/PhotoField"
 import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { fieldClass, textareaClass } from "@/lib/styles"
-import { isValidUrl } from "@/lib/validation"
+import { isValidUrl, PHONE_PATTERN } from "@/lib/validation"
 
 type Props = {
   initial: { name: string; email: string; image: string; phone: string; address: string }
 }
-
-const PHONE_PATTERN = /^\+?[\d\s-]{7,20}$/
 
 export default function ProfileForm({ initial }: Props) {
   const router = useRouter()

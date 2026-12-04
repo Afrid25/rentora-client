@@ -1,5 +1,8 @@
 const MIN_PASSWORD_LENGTH = 6
 
+// Phone numbers: digits, spaces and dashes, optional leading +, 7-20 characters
+export const PHONE_PATTERN = /^\+?[\d\s-]{7,20}$/
+
 // Returns an error message, or "" when the password is valid
 export function validatePassword(password: string): string {
   if (password.length < MIN_PASSWORD_LENGTH) {
