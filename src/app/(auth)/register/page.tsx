@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
+  ImageIcon,
   Lock,
   Mail,
   Package,
@@ -18,7 +19,6 @@ import {
 } from "lucide-react"
 
 import AuthShell from "@/components/auth/AuthShell"
-import PhotoField from "@/components/forms/PhotoField"
 import { Button } from "@/components/ui/button"
 import { signIn, signUp } from "@/lib/auth-client"
 import { inputClass, inputIconClass } from "@/lib/styles"
@@ -39,9 +39,10 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("")
   const [photo, setPhoto] = useState("")
   const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
   const [role, setRole] = useState<SignUpRole>("customer")
   const [showPassword, setShowPassword] = useState(false)
-  const [uploading, setUploading] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
@@ -59,7 +60,8 @@ export default function RegisterPage() {
     // Check inputs before calling the server
     const passwordError = validatePassword(password)
     if (passwordError) return showError(passwordError)
-    if (!isValidUrl(photo)) return showError("Please add a profile photo: upload one or paste an image link")
+    if (password !== confirmPassword) return showError("Passwords do not match")
+    if (!isValidUrl(photo)) return showError("Please paste a valid image link for your profile photo")
 
     setLoading(true)
 
@@ -142,14 +144,22 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <PhotoField
-          id="photo"
-          label="Profile photo"
-          value={photo}
-          onChange={setPhoto}
-          isDisabled={loading}
-          onUploadingChange={setUploading}
-        />
+        <div className="space-y-1.5">
+          <label htmlFor="photo" className="text-sm font-medium">Profile photo link</label>
+          <div className="relative">
+            <ImageIcon className={inputIconClass} />
+            <input
+              id="photo"
+              type="url"
+              placeholder="https://example.com/photo.jpg"
+              required
+              disabled={loading}
+              value={photo}
+              onChange={(event) => setPhoto(event.target.value)}
+              className={inputClass}
+            />
+          </div>
+        </div>
 
         <div className="space-y-1.5">
           <label htmlFor="password" className="text-sm font-medium">Password</label>
@@ -179,6 +189,32 @@ export default function RegisterPage() {
         </div>
 
         <div className="space-y-1.5">
+          <label htmlFor="confirmPassword" className="text-sm font-medium">Confirm password</label>
+          <div className="relative">
+            <Lock className={inputIconClass} />
+            <input
+              id="confirmPassword"
+              type={showConfirmPassword ? "text" : "password"}
+              autoComplete="new-password"
+              placeholder="••••••••"
+              required
+              disabled={loading}
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              className={`${inputClass} pr-11`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+              className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted hover:text-text"
+            >
+              {showConfirmPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+            </button>
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
           <p className="text-sm font-medium">I want to</p>
           <div className="grid grid-cols-2 gap-3">
             {ROLE_OPTIONS.map(({ value, label, icon: Icon }) => (
@@ -196,7 +232,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <Button type="submit" size="lg" disabled={loading || uploading} className="w-full">
+        <Button type="submit" size="lg" disabled={loading} className="w-full">
           {loading ? "Creating account..." : <>Create account <ArrowRight /></>}
         </Button>
       </form>
