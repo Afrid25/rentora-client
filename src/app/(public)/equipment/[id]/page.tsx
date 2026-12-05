@@ -10,6 +10,7 @@ import OwnerCard from "@/components/equipment/OwnerCard"
 import ReviewStatusBanner from "@/components/equipment/ReviewStatusBanner"
 import { requireUser } from "@/lib/dal"
 import { formatCurrency } from "@/lib/format"
+import { canOptimizeImage } from "@/lib/images"
 import { apiGet } from "@/lib/server-api"
 import { cn } from "@/lib/utils"
 import type { EquipmentDetails } from "@/types/equipment"
@@ -79,6 +80,7 @@ export default async function EquipmentDetailsPage({ params }: Props) {
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
+              unoptimized={!canOptimizeImage(equipment.image)}
               className="object-cover"
             />
           </div>

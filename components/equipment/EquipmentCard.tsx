@@ -4,6 +4,7 @@ import { MapPin } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { formatCurrency } from "@/lib/format"
+import { canOptimizeImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 import type { Equipment } from "@/types/equipment"
 
@@ -23,6 +24,7 @@ export default function EquipmentCard({ equipment }: { equipment: Equipment }) {
           alt={name}
           fill
           sizes="(min-width: 1024px) 33vw, 50vw"
+          unoptimized={!canOptimizeImage(image)}
           className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <span className="absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium sm:top-3 sm:left-3 sm:text-xs">
