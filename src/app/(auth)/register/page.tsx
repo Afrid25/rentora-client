@@ -10,7 +10,6 @@ import {
   ArrowRight,
   Eye,
   EyeOff,
-  ImageIcon,
   Lock,
   Mail,
   Package,
@@ -19,12 +18,12 @@ import {
 } from "lucide-react"
 
 import AuthShell from "@/components/auth/AuthShell"
-import ImagePreview from "@/components/forms/ImagePreview"
+import PhotoField from "@/components/forms/PhotoField"
 import { Button } from "@/components/ui/button"
 import { signIn, signUp } from "@/lib/auth-client"
 import { inputClass, inputIconClass } from "@/lib/styles"
 import { getDashboardPath } from "@/lib/roles"
-import { getRedirectPath, IMAGE_LOAD_ERROR, isHttpsUrl, validatePassword } from "@/lib/validation"
+import { getRedirectPath, isHttpsUrl, validatePassword } from "@/lib/validation"
 
 type SignUpRole = "customer" | "owner"
 
@@ -46,11 +45,7 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
-  // The photo link that failed to load; a new link resets it automatically
-  const [brokenPhoto, setBrokenPhoto] = useState("")
-
-  const isPhotoBroken = photo !== "" && brokenPhoto === photo
-  const hasPhotoPreview = isHttpsUrl(photo) && !isPhotoBroken
+  const [isUploading, setIsUploading] = useState(false)
 
   // Show the error under the title and as a toast
   function showError(message: string) {
@@ -67,7 +62,8 @@ export default function RegisterPage() {
     const passwordError = validatePassword(password)
     if (passwordError) return showError(passwordError)
     if (password !== confirmPassword) return showError("Passwords do not match")
-    if (!isHttpsUrl(photo)) return showError("Please paste an https image link for your profile photo")
+    if (isUploading) return showError("Please wait for your photo to finish uploading")
+    if (!isHttpsUrl(photo)) return showError("Please upload a profile photo or paste an https image link")
 
     setLoading(true)
 
@@ -150,27 +146,15 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor="photo" className="text-sm font-medium">Profile photo link</label>
-          <div className="flex items-center gap-4">
-            <ImagePreview src={photo} isVisible={hasPhotoPreview} onError={() => setBrokenPhoto(photo)} />
-            <div className="relative flex-1">
-              <ImageIcon className={inputIconClass} />
-              <input
-                id="photo"
-                type="url"
-                placeholder="https://i.ibb.co/.../photo.jpg"
-                required
-                disabled={loading}
-                value={photo}
-                onChange={(event) => setPhoto(event.target.value.trim())}
-                className={inputClass}
-              />
-            </div>
-          </div>
-          {photo && !isHttpsUrl(photo) && <p className="text-xs text-danger">Use a link that starts with https://</p>}
-          {isPhotoBroken && <p className="text-xs text-danger">{IMAGE_LOAD_ERROR}</p>}
-        </div>
+        {/* Upload from the device (imgbb) or paste a link, same field as My Profile */}
+        <PhotoField
+          id="photo"
+          label="Profile photo"
+          value={photo}
+          onChange={setPhoto}
+          isDisabled={loading}
+          onUploadingChange={setIsUploading}
+        />
 
         <div className="space-y-1.5">
           <label htmlFor="password" className="text-sm font-medium">Password</label>
@@ -243,7 +227,7 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <Button type="submit" size="lg" disabled={loading} className="w-full">
+        <Button type="submit" size="lg" disabled={loading || isUploading} className="w-full">
           {loading ? "Creating account..." : <>Create account <ArrowRight /></>}
         </Button>
       </form>
