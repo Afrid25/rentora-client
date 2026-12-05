@@ -22,7 +22,7 @@ import PhotoField from "@/components/forms/PhotoField"
 import { Button } from "@/components/ui/button"
 import { signIn, signUp } from "@/lib/auth-client"
 import { inputClass, inputIconClass } from "@/lib/styles"
-import { getDashboardPath } from "@/lib/roles"
+import { AFTER_GOOGLE_LOGIN_PATH, getPathAfterLogin } from "@/lib/roles"
 import { getRedirectPath, isHttpsUrl, validatePassword } from "@/lib/validation"
 
 type SignUpRole = "customer" | "owner"
@@ -80,22 +80,24 @@ export default function RegisterPage() {
       return
     }
 
-    // Use the role the server actually saved, then open that dashboard
+    // Use the role the server actually saved: new customers go home to browse,
+    // new owners go to their dashboard to add equipment
     const savedRole = data.user.role
     toast.success(`Account created! You are registered as ${savedRole}.`)
-    router.push(getRedirectPath(getDashboardPath(savedRole)))
+    router.push(getRedirectPath(getPathAfterLogin(savedRole)))
     router.refresh()
   }
 
-  // Google users are saved as "customer" by the server (see lib/auth.ts).
-  // Google returns to /dashboard, which reads the role on the server and redirects.
+  // We don't know who the user is until Google sends them back, so Google
+  // returns to /continue, which checks the role first and then redirects.
+  // New Google users are saved as "customer" by the server (see lib/auth.ts).
   async function handleSignUpWithGoogle() {
     setError("")
     setLoading(true)
 
     const { error: err } = await signIn.social({
       provider: "google",
-      callbackURL: getRedirectPath("/dashboard"),
+      callbackURL: getRedirectPath(AFTER_GOOGLE_LOGIN_PATH),
     })
 
     if (err) showError(err.message ?? "Google sign-up failed")

@@ -11,7 +11,7 @@ import AuthShell from "@/components/auth/AuthShell"
 import { Button } from "@/components/ui/button"
 import { signIn } from "@/lib/auth-client"
 import { inputClass, inputIconClass } from "@/lib/styles"
-import { getDashboardPath } from "@/lib/roles"
+import { AFTER_GOOGLE_LOGIN_PATH, getPathAfterLogin } from "@/lib/roles"
 import { getRedirectPath } from "@/lib/validation"
 
 export default function LoginPage() {
@@ -46,20 +46,23 @@ export default function LoginPage() {
     const role = data.user.role
     toast.success(`Welcome back, ${data.user.name}! Logged in as ${role}.`)
 
-    // Send the user to their own dashboard (unless they came from a private page)
-    router.push(getRedirectPath(getDashboardPath(role)))
+    // We know who the user is now: customers go home, owners/admins to their
+    // dashboard (unless they came here from a private page; then back to it)
+    router.push(getRedirectPath(getPathAfterLogin(role)))
     router.refresh()
   }
 
-  // Google users are saved as "customer" by the server (see lib/auth.ts).
-  // Google returns to /dashboard, which reads the role on the server and redirects.
+  // We don't know who the user is until Google sends them back, so Google
+  // returns to /continue, which checks the role first and then redirects
+  // (customer -> home, owner/admin -> dashboard). New Google users are
+  // saved as "customer" by the server (see lib/auth.ts).
   async function handleSignInWithGoogle() {
     setError("")
     setLoading(true)
 
     const { error: err } = await signIn.social({
       provider: "google",
-      callbackURL: getRedirectPath("/dashboard"),
+      callbackURL: getRedirectPath(AFTER_GOOGLE_LOGIN_PATH),
     })
 
     if (err) showError(err.message ?? "Google sign-in failed")
