@@ -10,8 +10,8 @@ const linkClass = "text-sm text-on-primary/70 transition-colors hover:text-accen
 
 const contactItems = [
   { icon: MapPin, text: CONTACT_INFO.address },
-  { icon: Phone, text: CONTACT_INFO.phone, href: `tel:${CONTACT_INFO.phone.replace(/\s/g, "")}` },
-  { icon: Mail, text: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}` },
+  { icon: Phone, text: CONTACT_INFO.phone, href: CONTACT_INFO.phoneHref },
+  { icon: Mail, text: CONTACT_INFO.email, href: CONTACT_INFO.emailHref },
 ]
 
 export default function Footer() {

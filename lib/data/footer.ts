@@ -21,9 +21,11 @@ export const FOOTER_COLUMNS = [
 ]
 
 export const CONTACT_INFO = {
-  address: "House 12, Road 5, Dhanmondi, Dhaka 1205",
-  phone: "+880 1700 000 000",
-  email: "support@rentora.com",
+  address: "Chattogram, Bangladesh",
+  phone: "+880 1849-667752",
+  phoneHref: "tel:+8801849667752",
+  email: "info@rentora.com",
+  emailHref: "mailto:info@rentora.com",
 }
 
 export const SOCIAL_LINKS = [
