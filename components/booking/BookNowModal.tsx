@@ -62,6 +62,7 @@ export default function BookNowModal({ equipmentId, name, price, rentalType, ava
   const [result, setResult] = useState<AvailabilityResult | null>(null)
   const [serverError, setServerError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
+  const [isRedirecting, setIsRedirecting] = useState(false)
 
   const today = todayInputValue()
   const unit = UNIT_LABEL[rentalType] ?? "day"
@@ -102,6 +103,38 @@ export default function BookNowModal({ equipmentId, name, price, rentalType, ava
       if (response.ok) setResult(response.result)
       else setServerError(response.message)
     })
+  }
+
+  // The server re-checks the dates and price, creates the Stripe Checkout page
+  // and returns its link. The button keeps spinning while the browser leaves.
+  async function handleProceedToPayment() {
+    setServerError(null)
+    setIsRedirecting(true)
+
+    try {
+      const res = await fetch("/api/checkout_sessions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          equipmentId,
+          startDate: form.startDate,
+          endDate: form.endDate,
+          quantity: Number(form.quantity),
+          phone: form.phone.trim(),
+          address: form.address.trim(),
+          notes: form.notes.trim(),
+        }),
+      })
+      const json = (await res.json().catch(() => null)) as { url?: string; error?: string } | null
+
+      if (!res.ok || !json?.url) throw new Error(json?.error ?? "Could not start the payment. Please try again.")
+      window.location.assign(json.url)
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Could not start the payment. Please try again."
+      setServerError(message)
+      toast.error(message)
+      setIsRedirecting(false)
+    }
   }
 
   const isAvailable = result?.available === true
@@ -189,13 +222,14 @@ export default function BookNowModal({ equipmentId, name, price, rentalType, ava
           </form>
 
           <div className="flex flex-col-reverse gap-3 border-t px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
-            <Dialog.Close className={buttonVariants({ variant: "secondary" })}>Cancel</Dialog.Close>
+            <Dialog.Close disabled={isRedirecting} className={buttonVariants({ variant: "secondary" })}>Cancel</Dialog.Close>
             {isAvailable ? (
               <div className="flex flex-col items-stretch gap-1 sm:items-end">
-                <button type="button" disabled className={buttonVariants({ variant: "primary" })}>
-                  <CreditCard /> Proceed to payment
+                <button type="button" onClick={handleProceedToPayment} disabled={isRedirecting} className={buttonVariants({ variant: "primary" })}>
+                  {isRedirecting ? <Loader2 className="animate-spin" /> : <CreditCard />}
+                  {isRedirecting ? "Opening Stripe..." : "Proceed to payment"}
                 </button>
-                <span className="text-center text-xs text-muted sm:text-right">Stripe payment — next step</span>
+                <span className="text-center text-xs text-muted sm:text-right">Secure checkout by Stripe</span>
               </div>
             ) : (
               <button type="submit" form="booking-form" disabled={isPending} className={buttonVariants({ variant: "primary" })}>
