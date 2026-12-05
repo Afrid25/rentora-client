@@ -58,7 +58,7 @@ export default async function EquipmentDetailsPage({ params }: Props) {
   const reviewStatus = equipment.status === "Approved" ? null : equipment.status
   const editHref = user.role === "owner" ? `/dashboard/owner/equipment/${equipment._id}/edit` : null
   const bookingNote = !isCustomer
-    ? "Only customer accounts can book equipment."
+    ? `Booking is for customer accounts. You're logged in as ${user.role === "admin" ? "an admin" : "an owner"}, so log in with a customer account to rent this.`
     : !isAvailable
       ? "This equipment is fully booked right now."
       : null
@@ -126,7 +126,7 @@ export default async function EquipmentDetailsPage({ params }: Props) {
                   price={equipment.price}
                   rentalType={equipment.rentalType}
                   availableQuantity={equipment.quantity}
-                  isDisabled={bookingNote !== null}
+                  blockedReason={bookingNote}
                 />
                 <FavoriteButton />
               </div>

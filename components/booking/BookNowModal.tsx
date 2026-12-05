@@ -3,6 +3,7 @@
 import { useState, useTransition, type ChangeEvent, type ReactNode } from "react"
 import { Dialog } from "@base-ui/react/dialog"
 import { AlertCircle, CalendarCheck, CheckCircle2, CreditCard, Loader2, X } from "lucide-react"
+import { toast } from "sonner"
 
 import { buttonVariants } from "@/components/ui/button"
 import { checkAvailability } from "@/lib/actions/bookings"
@@ -26,8 +27,11 @@ type Props = {
   price: number
   rentalType: string
   availableQuantity: number
-  isDisabled?: boolean
+  /** Why this user cannot book (wrong role, nothing left). The button still responds and explains. */
+  blockedReason?: string | null
 }
+
+const triggerClass = cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")
 
 type FieldProps = { label: string; htmlFor: string; error?: string; className?: string; children: ReactNode }
 
@@ -52,7 +56,7 @@ function Field({ label, htmlFor, error, className, children }: FieldProps) {
   )
 }
 
-export default function BookNowModal({ equipmentId, name, price, rentalType, availableQuantity, isDisabled }: Props) {
+export default function BookNowModal({ equipmentId, name, price, rentalType, availableQuantity, blockedReason }: Props) {
   const [form, setForm] = useState<BookingForm>(EMPTY_BOOKING_FORM)
   const [errors, setErrors] = useState<BookingErrors>({})
   const [result, setResult] = useState<AvailabilityResult | null>(null)
@@ -102,12 +106,18 @@ export default function BookNowModal({ equipmentId, name, price, rentalType, ava
 
   const isAvailable = result?.available === true
 
+  // Not a customer, or fully booked: no form, but a click explains why
+  if (blockedReason) {
+    return (
+      <button type="button" onClick={() => toast.info(blockedReason)} className={triggerClass}>
+        <CalendarCheck /> Book Now
+      </button>
+    )
+  }
+
   return (
     <Dialog.Root>
-      <Dialog.Trigger
-        disabled={isDisabled}
-        className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
-      >
+      <Dialog.Trigger className={triggerClass}>
         <CalendarCheck /> Book Now
       </Dialog.Trigger>
 
