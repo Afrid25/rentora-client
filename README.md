@@ -4,10 +4,9 @@ Rent construction, photography, farm, event and electronic equipment from verifi
 
 ## Live Links
 
-| | |
-|---|---|
-| Live site | https://rentora-client-one.vercel.app |
-| Live API | https://তোমার-server-url.vercel.app |
+
+| Live site | https://rentora-client-one.vercel.app/ |
+| Live API | https://rentora-server-ten.vercel.app/ |
 | Client repo | https://github.com/Afrid25/rentora-client |
 | Server repo | https://github.com/Afrid25/rentora-server |
 
@@ -187,29 +186,6 @@ npm run make-admin -- admin@example.com
 
 Start the server first: the client calls the API, and the API reads the client's public keys from `CLIENT_URL/api/auth/jwks` to verify tokens. Both apps must use the same MongoDB database (`rentoradb`).
 
-## Environment Variables
-
-### Client (`rentora-client/.env`)
-
-| Variable | Purpose |
-|---|---|
-| `BETTER_AUTH_SECRET` | Secret used by BetterAuth to sign sessions |
-| `BETTER_AUTH_URL` | Public URL of the client (e.g. `http://localhost:3000`) |
-| `BETTER_AUTH_DATABASE_URL` | MongoDB connection string for users and sessions |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
-| `NEXT_PUBLIC_API_URL` | URL of the Express API (e.g. `http://localhost:5000`) |
-| `IMGBB_API_KEY` | imgbb key for image uploads (used only on the server) |
-| `STRIPE_SECRET_KEY` | Stripe secret key for creating Checkout sessions |
-
-### Server (`rentora-server/.env`)
-
-| Variable | Purpose |
-|---|---|
-| `PORT` | API port (default `5000`) |
-| `CLIENT_URL` | Client URL, used for CORS and to load the JWT public keys |
-| `MONGODB_URI` | MongoDB connection string (same database as the client) |
-| `STRIPE_SECRET_KEY` | Stripe secret key for confirming payments |
 
 ## Demo Accounts
 
