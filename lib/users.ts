@@ -2,7 +2,7 @@ import "server-only"
 
 import type { ObjectId } from "mongodb"
 
-import { db } from "@/lib/auth"
+import { db } from "@/lib/mongo"
 import { DEFAULT_ROLE, type Role } from "@/lib/roles"
 import type { UserRow } from "@/types/dashboard"
 

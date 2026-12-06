@@ -2,25 +2,12 @@ import { betterAuth } from "better-auth"
 import { nextCookies } from "better-auth/next-js"
 import { jwt } from "better-auth/plugins"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
-import { MongoClient } from "mongodb"
 
+import { db, mongoClient } from "@/lib/mongo"
 import { DEFAULT_ROLE, SIGNUP_ROLES, type Role } from "@/lib/roles"
 
-const MONGODB_URI = process.env.BETTER_AUTH_DATABASE_URL
-if (!MONGODB_URI) {
-  throw new Error("BETTER_AUTH_DATABASE_URL is missing in .env")
-}
-
-// Rentora's own database. Without a name the driver silently uses "test".
-// The Express server must use this same name.
-const DB_NAME = "rentoradb"
-
-const client = new MongoClient(MONGODB_URI)
-// Exported for admin user management (lib/actions/users.ts)
-export const db = client.db(DB_NAME)
-
 export const auth = betterAuth({
-  database: mongodbAdapter(db, { client }),
+  database: mongodbAdapter(db, { client: mongoClient }),
 
   emailAndPassword: { enabled: true },
 

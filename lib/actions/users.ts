@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache"
 import { ObjectId } from "mongodb"
 import { z } from "zod"
 
-import { db } from "@/lib/auth"
+import { db } from "@/lib/mongo"
 import { requireRole } from "@/lib/dal"
 import type { ActionResult } from "@/types/dashboard"
 

@@ -3,6 +3,7 @@ import "server-only"
 import { headers } from "next/headers"
 
 import { auth } from "@/lib/auth"
+import { connectMongo } from "@/lib/mongo"
 import type { ActionResult } from "@/types/dashboard"
 
 // Talks to the Express API from the Next.js server (pages and server actions).
@@ -23,6 +24,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL
 export type ApiResult<T> = { data: T; error: string | null; status: number }
 
 async function authHeaders(): Promise<Record<string, string>> {
+  await connectMongo()
   const { token } = await auth.api.getToken({ headers: await headers() })
   return { Authorization: `Bearer ${token}` }
 }

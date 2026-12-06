@@ -5,12 +5,14 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import { auth } from "@/lib/auth"
+import { connectMongo } from "@/lib/mongo"
 import { DASHBOARD_PATHS, getDashboardPath, type Role } from "@/lib/roles"
 
 // Server-only helpers for checking who is logged in.
 // cache() makes sure the session is read once per request.
 
 export const getSession = cache(async () => {
+  await connectMongo()
   return auth.api.getSession({ headers: await headers() })
 })
 
