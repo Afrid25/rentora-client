@@ -31,7 +31,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={`Rentora on ${label}`}
                   className="grid size-9 place-items-center rounded-lg border border-on-primary/15 text-on-primary/80 transition-colors hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                 >
                   <SocialIcon label={label} className="size-4" />

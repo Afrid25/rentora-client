@@ -29,10 +29,10 @@ export const CONTACT_INFO = {
 }
 
 export const SOCIAL_LINKS = [
-  { label: "X", href: "https://x.com" },
-  { label: "Facebook", href: "https://facebook.com" },
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
+  { label: "X", href: "https://x.com/AfridOpu" },
+  { label: "Facebook", href: "https://www.facebook.com/Afrid09" },
+  { label: "Instagram", href: "https://www.instagram.com/a.f.opu1/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/md-afrid-foisal-opu-0474b8307/" },
 ] as const
 
 export type SocialLabel = (typeof SOCIAL_LINKS)[number]["label"]
