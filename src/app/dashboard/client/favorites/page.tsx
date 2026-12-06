@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Eye, HeartOff, MapPin, Trash2 } from "lucide-react"
+import { Eye, HeartOff, Trash2 } from "lucide-react"
 
 import ActionButton from "@/components/dashboard/ActionButton"
 import ApiNotice from "@/components/dashboard/ApiNotice"
@@ -29,7 +29,7 @@ export default async function FavoritesPage() {
           <EmptyState
             icon={HeartOff}
             title="No favorites yet"
-            description="Tap “Add to Favorites” on any equipment page to keep it here."
+            description="Tap “Add to favorites” on any equipment page to keep it here."
             action={
               <Link href="/equipment" className={buttonVariants()}>
                 Browse equipment
@@ -41,7 +41,7 @@ export default async function FavoritesPage() {
             <thead>
               <tr>
                 <Th>Equipment</Th>
-                <Th>Location</Th>
+                <Th>Category</Th>
                 <Th className="text-right">Price</Th>
                 <Th className="text-right">Actions</Th>
               </tr>
@@ -50,12 +50,10 @@ export default async function FavoritesPage() {
               {favorites.map(({ _id, equipment }) => (
                 <Tr key={_id}>
                   <Td>
-                    <CellMedia image={equipment.image} title={equipment.name} subtitle={equipment.category} />
+                    <CellMedia image={equipment.image} title={equipment.name} subtitle={equipment.location} />
                   </Td>
-                  <Td className="text-muted">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="size-3.5" /> {equipment.location}
-                    </span>
+                  <Td>
+                    <span className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold whitespace-nowrap">{equipment.category}</span>
                   </Td>
                   <Td className="text-right whitespace-nowrap">
                     <span className="font-semibold">{formatCurrency(equipment.price)}</span>
@@ -67,10 +65,11 @@ export default async function FavoritesPage() {
                         <Eye className="size-3.5" /> View Details
                       </Link>
                       <ActionButton
-                        action={removeFavorite.bind(null, _id)}
+                        action={removeFavorite.bind(null, equipment._id)}
                         label="Remove"
                         icon={<Trash2 />}
                         tone="danger"
+                        confirmText={`Remove "${equipment.name}" from favorites?`}
                       />
                     </div>
                   </Td>
