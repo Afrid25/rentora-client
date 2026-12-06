@@ -21,7 +21,13 @@ type Props = {
   saveAction: (input: EquipmentInput) => Promise<ActionResult>
   initial?: EquipmentInput
   submitLabel: string
+  /** Where to go after a successful save (owner list by default) */
+  redirectTo?: string
+  /** Short note next to the buttons */
+  footerNote?: string
 }
+
+const OWNER_NOTE = "New and edited listings stay Pending until an admin approves them."
 
 const EMPTY: EquipmentInput = {
   name: "",
@@ -61,7 +67,13 @@ function FormCard({ title, description, children }: { title: string; description
   )
 }
 
-export default function EquipmentForm({ saveAction, initial = EMPTY, submitLabel }: Props) {
+export default function EquipmentForm({
+  saveAction,
+  initial = EMPTY,
+  submitLabel,
+  redirectTo = "/dashboard/owner/equipment",
+  footerNote = OWNER_NOTE,
+}: Props) {
   const router = useRouter()
   const [form, setForm] = useState<EquipmentInput>(initial)
   const [isUploading, setIsUploading] = useState(false)
@@ -90,7 +102,7 @@ export default function EquipmentForm({ saveAction, initial = EMPTY, submitLabel
         return
       }
       toast.success(result.message)
-      router.push("/dashboard/owner/equipment")
+      router.push(redirectTo)
     })
   }
 
@@ -207,7 +219,7 @@ export default function EquipmentForm({ saveAction, initial = EMPTY, submitLabel
       </FormCard>
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end">
-        <p className="text-sm text-muted sm:mr-auto">New and edited listings stay Pending until an admin approves them.</p>
+        <p className="text-sm text-muted sm:mr-auto">{footerNote}</p>
         <Button type="button" variant="secondary" onClick={() => router.back()} disabled={isPending}>
           Cancel
         </Button>

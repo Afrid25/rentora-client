@@ -71,6 +71,21 @@ export async function updateEquipment(id: string, input: EquipmentInput): Promis
   return result
 }
 
+// Admin edits any listing; the API keeps its current status (no re-approval)
+export async function adminUpdateEquipment(id: string, input: EquipmentInput): Promise<ActionResult> {
+  await requireRole("admin")
+  const parsed = equipmentSchema.safeParse(input)
+  if (!parsed.success) return { ok: false, message: firstIssue(parsed.error) }
+
+  const result = await apiSend(`/admin/equipment/${encodeURIComponent(id)}`, "PATCH", parsed.data, "Equipment updated")
+  if (result.ok) {
+    revalidatePath("/dashboard/admin/equipment")
+    revalidatePath(`/dashboard/admin/equipment/${id}/edit`)
+    revalidatePath(`/equipment/${id}`)
+  }
+  return result
+}
+
 // Owner deletes their own listing (the API checks ownership); admin deletes any
 export async function deleteEquipment(id: string): Promise<ActionResult> {
   const session = await getSession()

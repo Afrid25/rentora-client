@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Check, Eye, PackageOpen, Trash2, X } from "lucide-react"
+import { Check, Eye, PackageOpen, Pencil, Trash2, X } from "lucide-react"
 
 import ActionButton from "@/components/dashboard/ActionButton"
 import ApiNotice from "@/components/dashboard/ApiNotice"
@@ -29,7 +29,7 @@ export default async function AdminEquipmentPage() {
       <PageHeader
         eyebrow="Admin dashboard"
         title="All equipment"
-        description={`Approve or reject new listings. ${pendingCount} waiting for review.`}
+        description={`Approve, reject, update or delete listings. ${pendingCount} waiting for review.`}
       />
       <ApiNotice error={error} />
 
@@ -76,6 +76,9 @@ export default async function AdminEquipmentPage() {
                       )}
                       <Link href={`/equipment/${item._id}`} className={`${rowButtonClass} hover:border-text hover:text-text`}>
                         <Eye className="size-3.5" /> View Details
+                      </Link>
+                      <Link href={`/dashboard/admin/equipment/${item._id}/edit`} className={`${rowButtonClass} hover:border-text hover:text-text`}>
+                        <Pencil className="size-3.5" /> Update
                       </Link>
                       <ActionButton
                         action={deleteEquipment.bind(null, item._id)}
