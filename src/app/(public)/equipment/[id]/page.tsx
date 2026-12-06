@@ -53,12 +53,16 @@ export default async function EquipmentDetailsPage({ params }: Props) {
 
   const isAvailable = equipment.quantity > 0
   const isCustomer = user.role === "customer"
+  // Only customers have favorites; if the check fails the button simply starts as "not saved"
+  const { data: favorite } = isCustomer
+    ? await apiGet<{ saved: boolean }>(`/favorites/check/${equipment._id}`, { saved: false })
+    : { data: { saved: false } }
   const facts = getFacts(equipment)
   // Pending/Rejected items only reach the owner or an admin (the API returns 404 to others)
   const reviewStatus = equipment.status === "Approved" ? null : equipment.status
   const editHref = user.role === "owner" ? `/dashboard/owner/equipment/${equipment._id}/edit` : null
   const bookingNote = !isCustomer
-    ? `Booking is for customer accounts. You're logged in as ${user.role === "admin" ? "an admin" : "an owner"}, so log in with a customer account to rent this.`
+    ? `Booking and favorites are for customer accounts. You're logged in as ${user.role === "admin" ? "an admin" : "an owner"}, so log in with a customer account to rent this.`
     : !isAvailable
       ? "This equipment is fully booked right now."
       : null
@@ -128,7 +132,7 @@ export default async function EquipmentDetailsPage({ params }: Props) {
                   availableQuantity={equipment.quantity}
                   blockedReason={bookingNote}
                 />
-                <FavoriteButton />
+                <FavoriteButton equipmentId={equipment._id} isInitiallySaved={favorite.saved} canSave={isCustomer} />
               </div>
               {bookingNote && <p className="mt-3 text-sm text-muted">{bookingNote}</p>}
             </>
