@@ -1,3 +1,5 @@
+import type { MonthlyPoint } from "@/types/dashboard"
+
 // Prices are in Bangladeshi Taka. Intl prints "BDT 1,000" in English locales, so the ৳ sign is added by hand.
 const TAKA = "৳"
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
@@ -22,8 +24,18 @@ export function rentalDays(start: string, end: string): number {
 // Jan..Dec with zeros, so a chart keeps its shape before any data exists
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
-export function fillMonths(points: { month: string; value: number }[]) {
-  return MONTHS.map((month) => ({ month, value: points.find((p) => p.month === month)?.value ?? 0 }))
+const CHART_MONTHS = 12
+
+// The last 12 calendar months (UTC, oldest first, same as the API), with 0 for
+// any month the API did not send, so the chart always shows 12 bars.
+export function fillLastMonths(points: MonthlyPoint[], now = new Date()): MonthlyPoint[] {
+  return Array.from({ length: CHART_MONTHS }, (_, index) => {
+    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (CHART_MONTHS - 1 - index), 1))
+    const month = MONTHS[date.getUTCMonth()]
+    const year = date.getUTCFullYear()
+    const value = points.find((point) => point.month === month && point.year === year)?.value ?? 0
+    return { month, year, value }
+  })
 }
 
 // How many price periods a rental covers (same rule as the server):

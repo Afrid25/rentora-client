@@ -35,17 +35,3 @@ export async function getAllUsers(): Promise<UserRow[]> {
     createdAt: (doc.createdAt ?? new Date()).toISOString(),
   }))
 }
-
-export async function countUsersByRole(): Promise<Record<Role, number>> {
-  const groups = await db
-    .collection<UserDoc>("user")
-    .aggregate<{ _id: string | null; count: number }>([{ $group: { _id: "$role", count: { $sum: 1 } } }])
-    .toArray()
-
-  const counts: Record<Role, number> = { customer: 0, owner: 0, admin: 0 }
-  for (const { _id, count } of groups) {
-    const role = ROLES.includes(_id as Role) ? (_id as Role) : DEFAULT_ROLE
-    counts[role] += count
-  }
-  return counts
-}

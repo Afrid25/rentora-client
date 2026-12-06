@@ -75,11 +75,13 @@ export interface Favorite {
 
 export interface MonthlyPoint {
   month: string // "Jan", "Feb" ...
+  year?: number
   value: number
 }
 
 export interface AdminStats {
   totalUsers: number
+  usersByRole: Record<Role, number>
   totalEquipment: number
   totalBookings: number
   pendingApprovals: number
@@ -90,6 +92,7 @@ export interface AdminStats {
 
 export interface OwnerStats {
   listedEquipment: number
+  equipmentByStatus: Record<EquipmentStatus, number>
   completedRentals: number
   totalEarnings: number
   monthlyEarnings: MonthlyPoint[]
